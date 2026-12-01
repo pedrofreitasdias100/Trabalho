@@ -1,0 +1,30 @@
+services:
+  relatorio:
+    build: ./clinica-relatorio-service
+    ports:
+      - "8086:8086"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+      EUREKA_URI: http://eureka:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: relatorio
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+    volumes:
+      - relatorio-data:/app/data
+    depends_on:
+      - eureka
+  colaboradores:
+    build: ./clinica-colaboradores-service
+    ports:
+      - "8087:8087"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+      EUREKA_URI: http://eureka:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: colaboradores
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+    volumes:
+      - colaboradores-data:/app/data
+    depends_on:
+      - eureka
+volumes:
+  relatorio-data:
+  colaboradores-data:
